@@ -1,0 +1,7 @@
+* text=auto eol=lf
+# Preserve reviewed runtime sources and pinned ARGENT digests on every checkout.
+/repo/** -text
+/silverveil/** -text
+/LICENSE -text
+/argent.lock.json -text
+*.png binary

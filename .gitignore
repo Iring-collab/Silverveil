@@ -1,0 +1,11 @@
+/personal-data/
+/Silverveil 个人资料/
+/lab/
+/proof/
+/ui-results/
+/Windows*/
+__pycache__/
+*.pyc
+.env
+.env.*
+*.zip

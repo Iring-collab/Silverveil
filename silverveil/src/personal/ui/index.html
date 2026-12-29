@@ -1,0 +1,227 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="color-scheme" content="dark light">
+<title>Silverveil · 个人版</title>
+<link rel="icon" href="/star.svg">
+<link rel="stylesheet" href="/app.css">
+<script src="/sky.js" defer></script>
+<script src="/app.js" defer></script>
+</head>
+<body>
+<svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+  <symbol id="i-chat" viewBox="0 0 24 24"><path d="M21 11.5a9 9 0 0 1-12.6 8.2L3 21l1.4-5A9 9 0 1 1 21 11.5Z"/><path d="M8 10h8m-8 4h4"/></symbol>
+  <symbol id="i-book" viewBox="0 0 24 24"><path d="M12 6C9 4 6 4 2 5v14c4-1 7-1 10 1 3-2 6-2 10-1V5c-4-1-7-1-10 1Zm0 0v14"/></symbol>
+  <symbol id="i-settings" viewBox="0 0 24 24"><path d="M3 7h3m6 0h9M3 17h10m6 0h2"/><circle cx="9" cy="7" r="3"/><circle cx="16" cy="17" r="3"/></symbol>
+  <symbol id="i-send" viewBox="0 0 24 24"><path d="M12 20V4m-7 7 7-7 7 7"/></symbol>
+  <symbol id="i-find" viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></symbol>
+  <symbol id="i-history" viewBox="0 0 24 24"><path d="M4 4v6h6m-6-1a9 9 0 1 1 0 7m8-10v6l4 2"/></symbol>
+  <symbol id="i-exit" viewBox="0 0 24 24"><path d="M12 2v9m-5-6a9 9 0 1 0 10 0"/></symbol>
+  <symbol id="i-menu" viewBox="0 0 24 24"><path d="M3 6h18M3 12h13M3 18h16"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 4v16M4 12h16"/></symbol>
+  <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.3"/><path d="M12 1v3m0 16v3M1 12h3m16 0h3M4 4l2 2m12 12 2 2M4 20l2-2M18 6l2-2"/></symbol>
+  <symbol id="i-moon" viewBox="0 0 24 24"><path d="M19.8 15A9.1 9.1 0 0 1 9 4.2a9 9 0 1 0 10.8 10.8Z"/><path d="M17 2v6m-3-3h6"/></symbol>
+  <symbol id="i-edit" viewBox="0 0 24 24"><path d="m4 16 12-12a3 3 0 0 1 4 4L8 20l-5 1Zm10-10 4 4M13 21h8"/></symbol>
+  <symbol id="i-archive" viewBox="0 0 24 24"><path d="M4 10v10h16V10M12 2v13m-5-5 5 5 5-5"/></symbol>
+  <symbol id="i-close" viewBox="0 0 24 24"><path d="m5 5 14 14M5 19 19 5"/></symbol>
+  <symbol id="i-picture" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="4"/><circle cx="9" cy="9" r="2"/><path d="m4 18 4-4 3 3 5-6 5 5"/></symbol>
+  <symbol id="i-chip" viewBox="0 0 24 24"><rect x="5" y="5" width="14" height="14" rx="4"/><path d="M9 2v3m6-3v3m-6 14v3m6-3v3M2 9h3m-3 6h3m14-6h3m-3 6h3"/><circle cx="12" cy="12" r="2.25"/></symbol>
+  <symbol id="i-right" viewBox="0 0 24 24"><path d="M3 12h17m-7-7 7 7-7 7"/></symbol>
+</svg>
+<div class="sky" aria-hidden="true">
+  <svg viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice" id="skyfield"></svg>
+</div>
+<header>
+  <div class="signature">
+    <button id="roomToggle" class="icon" data-action="rooms" aria-label="会话列表" title="会话列表　Ctrl+K" aria-controls="drawer" aria-expanded="false" hidden><svg><use href="#i-menu"/></svg></button>
+    <div class="brand"><img src="/star.svg" alt=""><span>Silverveil<small>PERSONAL</small></span></div>
+  </div>
+  <nav id="nav" aria-label="主导航" hidden>
+    <button data-action="memory"><svg><use href="#i-book"/></svg>记忆</button>
+    <button data-action="chat"><svg><use href="#i-chat"/></svg>对话</button>
+    <button data-action="settings"><svg><use href="#i-settings"/></svg>设置</button>
+  </nav>
+  <div class="tools">
+    <button class="icon" id="theme" data-action="theme" aria-label="切换浅色" title="切换浅色" hidden><svg><use href="#i-sun"/></svg></button>
+    <button class="icon" data-action="exit" aria-label="退出 Silverveil" title="退出 Silverveil"><svg><use href="#i-exit"/></svg></button>
+  </div>
+</header>
+<div id="stage" hidden>
+  <div id="dial">
+    <svg viewBox="-300 -300 600 600" aria-hidden="true" id="instrument"></svg>
+    <div id="points"></div>
+  </div>
+  <img id="portrait" alt="" draggable="false" hidden>
+  <button id="starCount" class="count" data-action="memory" hidden></button>
+</div>
+<main>
+<section id="loading" class="center"><img src="/star.svg" alt=""><p>正在打开本机资料…</p></section>
+<section id="welcome" hidden>
+  <div class="welcome-copy" id="onboarding">
+    <div class="kicker"><span></span>初次见面</div>
+    <h1>换个模型，记忆还在</h1>
+    <p>角色和原话保存在本机。没有模型也能记事、查原话。接上自己的 AI 模型就能聊天。</p>
+    <div class="preview-entry">
+      <button class="primary" data-action="demo">试试改个约定 <svg><use href="#i-right"/></svg></button>
+      <small>不用起名，不留下示例</small>
+    </div>
+    <div class="start-label">创建自己的角色</div>
+    <label class="field">名字<input id="firstName" maxlength="32" placeholder="想怎么称呼它？" required autocomplete="off"></label>
+    <small id="nameHint" role="alert" hidden>先给你的 AI 起个名字。</small>
+    <details id="firstMore"><summary>角色设定 <small>选填</small></summary>
+      <label class="field"><textarea id="firstBio" aria-label="角色设定" maxlength="6000" rows="3" placeholder="写下它的性格、说话方式，或粘贴已有设定。"></textarea></label>
+    </details>
+    <div class="actions"><button class="soft" data-action="try">先记事、查原话</button><button class="soft" data-action="connect">接模型聊天 <svg><use href="#i-right"/></svg></button></div>
+    <div class="links"><button class="link" data-action="import"><svg><use href="#i-archive"/></svg>从备份恢复</button>
+      <button id="resumeProfile" class="link" data-action="resumeProfile" hidden>选择已有资料</button></div>
+  </div>
+  <div class="welcome-copy sample" id="trial" hidden>
+    <div class="kicker"><span></span>本机体验</div>
+    <div id="trialPick">
+      <h1>看展的时间变了</h1>
+      <div class="example-quote"><small>原来的约定</small><b>周五下午看展。</b></div>
+      <p>换个日子，再看看新对话里查到的是哪天。</p>
+      <div class="actions"><button class="primary" data-action="changeDay" data-id="周六">改到周六</button><button class="soft" data-action="changeDay" data-id="周日">改到周日</button></div>
+    </div>
+    <div id="trialResult" hidden aria-live="polite">
+      <h1>新对话里查到了</h1>
+      <p id="trialQuery"></p>
+      <div class="trial-history">
+        <div class="example-quote"><small>当前约定</small><b id="trialCurrent"></b></div>
+        <div><small>最初的原话</small><span id="trialOrigin"></span></div>
+      </div>
+      <p>接上模型后，发消息前就能核对要带上的原话。示例已清除。</p>
+      <div class="actions"><button class="primary" data-action="useMine">创建我的角色 <svg><use href="#i-right"/></svg></button><button class="link" data-action="demo">换一天再试</button></div>
+    </div>
+    <p id="trialBusy" role="status" hidden>正在保存更正，并在新对话里查找…</p>
+    <button id="leaveTrial" class="link" data-action="backHome">← 返回</button>
+  </div>
+</section>
+<section id="chat" hidden>
+  <button id="shade" type="button" hidden tabindex="-1" data-action="closeRooms" aria-label="收起会话"></button>
+  <aside id="drawer" aria-label="会话" hidden>
+    <div class="drawer-heading"><h2>会话</h2><button data-action="new" class="icon" aria-label="新对话" title="新对话"><svg><use href="#i-plus"/></svg></button><button data-action="closeRooms" class="icon" aria-label="关闭会话列表"><svg><use href="#i-close"/></svg></button></div>
+    <label class="search"><svg><use href="#i-find"/></svg><input id="roomSearch" type="search" placeholder="搜索会话标题" aria-label="搜索会话标题" maxlength="64" autocomplete="off"></label>
+    <div id="rooms"></div>
+    <button class="person" data-action="settings"><span class="avatar">✦</span><span class="title"><b class="name"></b><small>编辑角色</small></span><svg><use href="#i-edit"/></svg></button>
+  </aside>
+  <div class="desk">
+    <div class="room-head">
+      <div class="room-meta"><h2 id="roomTitle"></h2><button class="link" data-action="settings"><span class="name"></span><svg><use href="#i-edit"/></svg></button></div>
+      <button class="new soft" data-action="new"><svg><use href="#i-plus"/></svg>新对话</button>
+    </div>
+    <div id="scroll"><div id="feed">
+      <div id="empty">
+        <div class="flourish" aria-hidden="true"><img src="/star.svg" alt=""></div>
+        <h2 id="emptyTitle"></h2>
+        <p id="emptyTip"></p>
+        <div class="actions" id="samples"></div>
+      </div>
+      <div id="messages" role="log" aria-live="polite"></div>
+      <div id="matches" hidden></div>
+    </div></div>
+    <div class="compose-box">
+      <div class="compose">
+        <svg class="entry-icon"><use href="#i-edit"/></svg>
+        <textarea id="question" rows="1" maxlength="16000" aria-label="输入内容"></textarea>
+        <button id="submit" data-action="send" class="primary" aria-label="发送">发送</button>
+        <button id="stop" data-action="stop" class="soft" hidden>停止</button>
+      </div>
+      <div class="under">
+        <button id="status" data-action="model" hidden></button>
+        <button class="compact" id="review" data-action="review" title="先看这次会带上哪些记忆，可以取消或补选。点开不会发送。" hidden>发前核对</button>
+        <label id="rememberOption" hidden title="把我发出的这句话存成可跨对话查找的记忆"><input type="checkbox" id="remember"> 记住这句</label>
+        <button id="mode" class="compact" data-action="add" hidden><svg><use href="#i-plus"/></svg>记一条</button>
+        <small id="hint"></small>
+      </div>
+    </div>
+  </div>
+</section>
+<section class="sheet" id="memory" hidden>
+  <div class="page">
+    <div class="heading"><div><div class="kicker"><span></span> MEMORY</div><h1>记忆</h1></div><button class="primary" data-action="add">＋ 记一条</button></div>
+    <p>这里显示当前有效的记录。打开任意一条，可以查原话、看历史或更正。</p>
+    <div class="search"><svg><use href="#i-find"/></svg><input id="needle" placeholder="按关键词查找" maxlength="300" aria-label="查找记忆"><button class="compact" data-action="filter">查找</button></div>
+    <div id="cards"></div>
+  </div>
+</section>
+<section class="sheet" id="settings" hidden>
+  <div class="page">
+    <div class="kicker"><span></span> PREFERENCES</div>
+    <h1>设置</h1>
+    <article>
+      <h2>角色</h2>
+      <p>改名字会保留原来的对话和记忆。想从头开始，请在下方新建空白资料。</p>
+      <label class="field">名字<input id="name" maxlength="32" autocomplete="off"></label>
+      <label class="field">角色设定<textarea id="bio" rows="4" maxlength="6000" placeholder="可以粘贴已有设定"></textarea></label>
+      <button class="soft" data-action="savePerson">保存设定</button>
+    </article>
+    <article class="artbox">
+      <div class="between"><h2>对话立绘</h2><span id="artStatus"></span></div>
+      <p>右侧默认显示记忆星仪。可以换成自己的图片，建议用透明背景的 PNG。仅保存在此角色的本机目录，不发送给模型，也不随备份导出。</p>
+      <div class="actions"><button data-action="chooseArt" class="soft"><svg><use href="#i-picture"/></svg>选择图片</button>
+      <button data-action="clearArt" id="clearArt" class="compact" hidden>移除并恢复星仪</button></div>
+    </article>
+    <article class="between"><div><h2>模型</h2><p id="currentModel"></p></div><button class="soft" data-action="model">更换模型</button></article>
+    <article><h2>资料和备份</h2>
+      <p>备份包含角色、对话原文和记忆修订记录，文件为明文。请妥善保管。模型连接、密钥和索引不随备份带走。手选过记忆或一起更正过多处原话的备份，需用 0.3 或更新版恢复。</p>
+      <div class="actions"><button class="soft" data-action="export">导出备份</button><button class="soft" data-action="import">恢复备份</button><button class="compact" data-action="path">查看目录</button></div>
+      <p id="dataPath" hidden></p><hr>
+      <div class="between"><h3>本机资料</h3><button class="compact" data-action="blank">＋ 新建空白资料</button></div>
+      <div id="profiles"></div>
+    </article>
+    <div class="phone-tools"><button class="compact" data-action="theme">切换明暗</button><button class="compact" data-action="exit">退出应用</button></div>
+    <p class="foot">Silverveil　·　个人版 0.3.1　/　ARGENT 0.6.0</p>
+  </div>
+</section>
+</main>
+<dialog id="modal" aria-labelledby="panelTitle">
+  <div class="between"><h2 id="panelTitle"></h2><button class="icon" aria-label="关闭" data-action="dismiss">×</button></div>
+  <div id="panel"></div>
+</dialog>
+<template id="pickForm">
+  <div class="picker">
+    <p id="contextNote"></p>
+    <div class="between"><h3 id="pickHeading">已选原话</h3><button class="link" data-action="unpick">全部取消</button></div>
+    <div id="chosenRows"></div>
+    <details id="moreNotes"><summary>从记忆里补选</summary>
+      <input type="search" id="addQuote" placeholder="输入原话中的词" aria-label="在有效记忆中查找" maxlength="300">
+      <div id="otherRows"></div>
+    </details>
+    <div class="picker-bottom">
+      <small id="pickCount" role="status"></small>
+      <div class="actions"><button id="sendChosen" class="primary" data-action="confirmQuotes">发送</button>
+        <button class="compact" data-action="dismiss">返回</button></div>
+    </div>
+  </div>
+</template>
+<template id="modelForm">
+  <div class="models">
+    <div class="modes"><button data-action="local">本机模型</button><button data-action="cloud">云端接口</button><button data-action="offline">离线记忆</button></div>
+    <p id="modelHint"></p>
+    <div id="fields">
+      <div id="presets">
+        <div class="actions"><button class="soft" data-action="ollama">Ollama</button><button class="soft" data-action="studio">LM Studio</button></div>
+        <div class="actions"><button class="primary" id="readModels" data-action="listModels">读取模型列表</button><small id="modelPort"></small></div>
+      </div>
+      <label class="field" id="choices" hidden>选择要使用的模型<select id="choicesList"></select></label>
+      <details id="advanced">
+        <summary id="modelMore">手动填写模型或地址</summary>
+        <label class="field">服务地址<input id="url" placeholder="http://127.0.0.1:11434/v1" autocomplete="off" maxlength="1024"></label>
+        <label class="field">模型名称<input id="modelName" placeholder="填写服务中已有的模型 ID" maxlength="160" autocomplete="off"></label>
+        <label class="field">API Key <span>只在本次运行中使用</span><input type="password" id="key" maxlength="4096" autocomplete="new-password"></label>
+        <label class="tick"><input id="stream" type="checkbox" checked> 逐字显示回复</label>
+      </details>
+      <label class="tick" id="consentRow"><input id="consent" type="checkbox"> 我同意将角色设定、当前对话的近期消息和本轮选中的记忆发送给所填的云端服务。</label>
+    </div>
+    <div class="actions"><button class="primary" id="saveModel" data-action="saveModel">保存并返回对话</button><button class="compact" data-action="dismiss">取消</button></div>
+  </div>
+</template>
+<input id="imageInput" type="file" accept="image/jpeg,image/png,image/webp" hidden>
+<input id="upload" type="file" accept=".json,application/json" hidden>
+<div id="busyText" role="status" hidden></div>
+<div id="notice" role="status" hidden></div>
+</body>
+</html>

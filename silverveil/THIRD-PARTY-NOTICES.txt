@@ -1,0 +1,10 @@
+Silverveil Sanctuary - Third-Party Notices
+
+1) Node.js Runtime (>=22, Pure ESM)
+   License: MIT-style license (https://nodejs.org).
+
+2) SQLite (via Node.js built-in node:sqlite)
+   License: Public Domain (https://www.sqlite.org/copyright.html).
+
+3) Upstream historical architecture components were originally forked from MIT-licensed
+   open-source host foundations and refactored into Silverveil Sanctuary.

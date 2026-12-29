@@ -1,0 +1,17 @@
+{
+  "commit": "f39e11682ffe657ccad38f178f3e34de9dfb6ac4",
+  "sha256": {
+    "repo/LICENSE": "46400b6fbb306204d34ba6146101a868477da387073f0a5677f3e2b27cc1c895",
+    "repo/THIRD_PARTY_NOTICES.md": "c7b6a1182fbca280cf5b9f7e9726b2eee8759cec0a6093b2633fb97582a29a8a",
+    "repo/argent/atlas/core/authority_paths.py": "bf3572eb3727d82357504da892d835d561ee45b11ba8dc74eaa05c7dabc57be1",
+    "repo/argent/silverline/core/kv-cache-3fs.mjs": "1dc6cc621e60590cf4c49b100f04fd33b917619f93a287a3ee0a023444a11e96",
+    "repo/memory/memory_record.schema.json": "e7c17b4fd48f36a5cca407b1ee613c3dee7c6b2ffbffeac50053d305432212ee",
+    "repo/memory_sync/authority_paths.py": "d2d49c6c2cd420bcb0337c4a30b236e504941812be34a44c27a1711967c4b3f5",
+    "repo/memory_sync/event_reader.py": "475a4ba0758831c60e80fabff0a29985c1e459048b38afe65d2272268f072c87",
+    "repo/memory_sync/legacy_event_hashes.json": "ca3d163bab055381827226140568f3bef7eaac187cebd76878e0b63e9e442356",
+    "repo/memory_sync/merge.py": "c71ffbd9591b19ade20c09a055c05139a3879ea67978127833e8d5d632363a25",
+    "repo/memory_sync/recall_v2.py": "f508ecb480dcb68da02140a26b4a2c07b4e04ab3f774cba0c3b9f05bb5c0902a",
+    "repo/memory_sync/sync.py": "20126276230c9a69e15514ffec5e7405e19a234ae3fd5fa44ffe9ec5ccfaa11d",
+    "repo/memory_sync/write_event.py": "188101c947aaac71267f8b48beaca0d85ee50a65cb8aa3857994248caacfa5b3"
+  }
+}
